@@ -1,0 +1,1227 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    overflow: hidden;
+    background: #f5f5f5;
+    user-select: none;
+    /* Prevent text selection during manipulation */
+    -webkit-user-select: none;
+    -moz-user-select: none;
+    -ms-user-select: none;
+}
+
+/* Allow text selection in inputs and textareas */
+input,
+textarea {
+    user-select: text;
+    -webkit-user-select: text;
+    -moz-user-select: text;
+    -ms-user-select: text;
+}
+
+/* Toolbar */
+.toolbar {
+    position: fixed;
+    left: 50%;
+    bottom: 20px;
+    transform: translateX(-50%);
+    background: rgba(255, 255, 255, 0.85);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    border-radius: 24px;
+    padding: 8px 16px;
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.12);
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    z-index: 1000;
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    gap: 8px;
+    max-width: 95vw;
+    overflow-x: auto;
+}
+
+.tool-btn {
+    width: 48px;
+    height: 48px;
+    border: none;
+    background: transparent;
+    border-radius: 12px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.tool-btn:hover {
+    background: rgba(0, 0, 0, 0.05);
+    transform: scale(1.08);
+}
+
+.tool-btn.active {
+    background: #e3f2fd;
+    color: #1976d2;
+    box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.05);
+}
+
+.tool-btn svg {
+    width: 28px;
+    height: 28px;
+    pointer-events: none;
+}
+
+.separator {
+    width: 1px;
+    height: 32px;
+    background: rgba(0, 0, 0, 0.08);
+    margin: 0 4px;
+}
+
+/* Print Settings Panel */
+.print-settings {
+    position: fixed;
+    right: 20px;
+    top: 20px;
+    background: white;
+    border-radius: 8px;
+    padding: 16px;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+    z-index: 1000;
+    width: 280px;
+    display: none;
+}
+
+.print-settings.visible {
+    display: block;
+}
+
+.settings-header {
+    font-weight: bold;
+    font-size: 14px;
+    margin-bottom: 12px;
+    padding-bottom: 8px;
+    border-bottom: 1px solid #e0e0e0;
+}
+
+.print-settings label {
+    display: block;
+    font-size: 12px;
+    color: #666;
+    margin-top: 12px;
+    margin-bottom: 4px;
+}
+
+.print-settings select {
+    width: 100%;
+    padding: 8px;
+    border: 1px solid #ddd;
+    border-radius: 4px;
+    font-size: 12px;
+    background: white;
+    cursor: pointer;
+}
+
+.orientation-buttons {
+    display: flex;
+    gap: 8px;
+}
+
+.orientation-btn {
+    flex: 1;
+    padding: 8px;
+    border: 1px solid #ddd;
+    border-radius: 4px;
+    background: white;
+    font-size: 11px;
+    cursor: pointer;
+    transition: all 0.2s;
+}
+
+.orientation-btn:hover {
+    background: #f0f0f0;
+}
+
+.orientation-btn.active {
+    background: #e3f2fd;
+    border-color: #1976d2;
+    color: #1976d2;
+}
+
+.size-inputs {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.size-inputs input {
+    flex: 1;
+    padding: 8px;
+    border: 1px solid #ddd;
+    border-radius: 4px;
+    font-size: 12px;
+}
+
+.size-inputs span {
+    color: #999;
+    font-size: 14px;
+}
+
+/* Pages Management Section */
+.pages-section {
+    margin-bottom: 16px;
+    padding-bottom: 12px;
+    border-bottom: 1px solid #e0e0e0;
+}
+
+.section-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 8px;
+}
+
+.section-header span {
+    font-weight: 600;
+    font-size: 13px;
+    color: #333;
+}
+
+.add-page-btn {
+    padding: 4px 10px;
+    font-size: 11px;
+    background: #3b82f6;
+    color: white;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+    transition: background 0.2s;
+}
+
+.add-page-btn:hover {
+    background: #2563eb;
+}
+
+.all-pages-control {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    padding: 6px 0;
+    margin-bottom: 4px;
+    border-bottom: 1px solid #f0f0f0;
+}
+
+.all-pages-control input[type="checkbox"] {
+    cursor: pointer;
+}
+
+.all-pages-control label {
+    margin: 0;
+    font-size: 12px;
+    font-weight: 600;
+    color: #555;
+    cursor: pointer;
+}
+
+.pages-list {
+    max-height: 200px;
+    overflow-y: auto;
+}
+
+.page-item {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 6px 4px;
+    border-radius: 3px;
+    transition: background 0.2s;
+}
+
+.page-item:hover {
+    background: #f8f8f8;
+}
+
+.page-item-checkbox {
+    cursor: pointer;
+}
+
+.page-name {
+    flex: 1;
+    font-size: 12px;
+    color: #333;
+}
+
+.page-item-btn {
+    padding: 2px 6px;
+    font-size: 14px;
+    background: transparent;
+    border: none;
+    cursor: pointer;
+    border-radius: 3px;
+    transition: background 0.2s;
+}
+
+.page-item-btn:hover {
+    background: #e0e0e0;
+}
+
+.delete-page-btn {
+    color: #ef4444;
+}
+
+.delete-page-btn:hover {
+    background: #fee2e2;
+}
+
+/* Canvas */
+#canvas {
+    width: 100vw;
+    height: 100vh;
+    position: relative;
+    overflow: hidden;
+    cursor: grab;
+}
+
+#canvas.grabbing {
+    cursor: grabbing;
+}
+
+#grid-background {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    background-image:
+        linear-gradient(rgba(0, 0, 0, 0.05) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(0, 0, 0, 0.05) 1px, transparent 1px);
+    background-size: 20px 20px;
+    pointer-events: none;
+}
+
+#world {
+    position: absolute;
+    transform-origin: 0 0;
+    width: 4000px;
+    height: 4000px;
+}
+
+
+.connection-line {
+    fill: none;
+    stroke: #9ca3af;
+    stroke-width: 2;
+    pointer-events: stroke;
+    cursor: pointer;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    transition: stroke-width 0.3s ease, stroke 0.3s ease;
+}
+
+.connection-line:hover,
+.connection-line.selected-line {
+    stroke: #3b82f6;
+    stroke-width: 3;
+}
+
+/* Nodes */
+.board-item {
+    position: absolute;
+    background: #fef3c7;
+    border-radius: 4px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+    cursor: move;
+    min-width: 200px;
+    padding: 12px;
+    z-index: 20;
+    transition: transform 0.2s cubic-bezier(0.4, 0, 0.2, 1), box-shadow 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.board-item.selected {
+    outline: 2px solid #3b82f6;
+    outline-offset: -1px;
+}
+
+/* Dark Theme Support for Nodes - Focus on Total & UI only */
+.dark-node .final_total_label {
+    color: #ffffff !important;
+}
+
+.dark-node .result-title-input::placeholder,
+.dark-node .calc-label::placeholder,
+.dark-node .text-row-input::placeholder {
+    color: rgba(255, 255, 255, 0.4) !important;
+}
+
+/* Toolbars and generic UI components inside dark nodes */
+.dark-node .node-toolbar button {
+    background: rgba(255, 255, 255, 0.15);
+    color: #ffffff;
+    border-color: rgba(255, 255, 255, 0.3);
+}
+
+.dark-node .node-toolbar button:hover {
+    background: rgba(255, 255, 255, 0.25);
+    border-color: rgba(255, 255, 255, 0.5);
+}
+
+.dark-node .size-display {
+    background: rgba(255, 255, 255, 0.2);
+    border-color: rgba(255, 255, 255, 0.4);
+    color: #ffffff;
+}
+
+.dark-node .node-toolbar-divider {
+    background: rgba(255, 255, 255, 0.2);
+}
+
+.dark-node .result-collapse-toggle {
+    color: #ffffff;
+}
+
+.dark-node .result-title-input::placeholder,
+.dark-node .calc-label::placeholder,
+.dark-node .text-row-input::placeholder {
+    color: rgba(255, 255, 255, 0.5) !important;
+}
+
+.dark-node .node-toolbar button {
+    background: rgba(255, 255, 255, 0.15);
+    color: #ffffff;
+    border-color: rgba(255, 255, 255, 0.3);
+}
+
+.dark-node .node-toolbar button:hover {
+    background: rgba(255, 255, 255, 0.25);
+    border-color: rgba(255, 255, 255, 0.5);
+}
+
+.dark-node .size-display {
+    background: rgba(255, 255, 255, 0.2);
+    border-color: rgba(255, 255, 255, 0.4);
+    color: #ffffff;
+}
+
+.dark-node .node-toolbar-divider {
+    background: rgba(255, 255, 255, 0.2);
+}
+
+.dark-node .result-collapse-toggle {
+    color: #ffffff;
+}
+
+/* Connection Mode Usability */
+.connecting-mode .board-item {
+    cursor: crosshair !important;
+}
+
+.connecting-mode .board-item * {
+    pointer-events: none;
+    /* Make sub-elements (inputs, labels) transparent to clicks so the box always hits */
+}
+
+.connecting-mode .board-item:hover {
+    box-shadow: 0 0 0 4px rgba(59, 130, 246, 0.4);
+    transform: translateY(-2px);
+}
+
+.board-item.connection-source {
+    outline: 3px solid #3b82f6 !important;
+    outline-offset: -1px;
+    animation: pulse-blue 2s infinite;
+}
+
+@keyframes pulse-blue {
+    0% {
+        outline-color: rgba(59, 130, 246, 0.7);
+    }
+
+    70% {
+        outline-color: rgba(59, 130, 246, 0);
+    }
+
+    100% {
+        outline-color: rgba(59, 130, 246, 0);
+    }
+}
+
+.board-item.dragging {
+    opacity: 0.8;
+}
+
+.board-item textarea {
+    width: 100%;
+    border: none;
+    background: transparent;
+    resize: none;
+    font-size: 14px;
+    font-family: inherit;
+    outline: none;
+}
+
+/* Note Node */
+.board-item.note {
+    min-height: 40px;
+}
+
+/* Simple Text Node */
+.board-item.text {
+    min-height: 30px;
+}
+
+/* Subtracting Note Node */
+.board-item.subtract {
+    background: #fee2e2;
+    min-height: 40px;
+}
+
+/* Result Node */
+.board-item.result {
+    min-width: 250px;
+}
+
+.result-title-input {
+    width: calc(100% - 14px);
+    border: none;
+    border-radius: 3px;
+    background: transparent;
+    font-weight: bold;
+    font-size: 20px;
+    margin-bottom: 8px;
+    padding: 0.4em 0.6em;
+    outline: none;
+    transition: all 0.2s;
+}
+
+.node-toggle-btn {
+    width: 40px !important;
+    height: 32px !important;
+    background: #3b82f6 !important;
+    color: white !important;
+    border: none !important;
+    border-radius: 6px !important;
+    display: flex !important;
+    align-items: center;
+    justify-content: center;
+    font-size: 14px !important;
+    cursor: pointer;
+    box-shadow: 0 2px 4px rgba(59, 130, 246, 0.3);
+    margin-right: 4px;
+}
+
+.node-toggle-btn:hover {
+    background: #2563eb !important;
+    transform: scale(1.05);
+}
+
+.result-rows {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    font-size: 20px;
+    position: relative;
+    overflow: visible;
+}
+
+.result-table-body {
+    transition: max-height 0.3s ease-in-out, opacity 0.2s ease, margin 0.3s;
+    overflow: hidden;
+    max-height: 2000px;
+}
+
+/* Base style for note/subtract rows to allow folding */
+.calc-rows-container,
+.main-text-rows {
+    transition: max-height 0.3s ease-in-out, opacity 0.2s ease, margin 0.3s;
+    overflow: hidden;
+    max-height: 2000px;
+}
+
+/* Uniform collapsed state when controlled by JS/hover-logic */
+.board-item.collapsed-mode .result-table-body,
+.board-item.collapsed-mode .main-text-rows {
+    max-height: 0 !important;
+    opacity: 0 !important;
+    pointer-events: none !important;
+    margin: 0 !important;
+    overflow: hidden !important;
+    gap: 0 !important;
+    padding-top: 0 !important;
+    padding-bottom: 0 !important;
+}
+
+/* Force expand when Hover is active or node is focused or manually pinned via arrow toggle */
+.board-item:not(.collapsed-mode) .result-table-body,
+.board-item:not(.collapsed-mode) .main-text-rows {
+    max-height: 2000px !important;
+    opacity: 1 !important;
+    pointer-events: all !important;
+    margin-top: 8px !important;
+    overflow: visible !important;
+}
+
+.result-row-item {
+    display: grid;
+    gap: 8px;
+    padding: 0.2em 0.4em 0.2em 0;
+    /* Align left edge with board item padding */
+    border-radius: 4px;
+    transition: background-color 0.2s, height 0.2s;
+    min-height: 1.5em;
+    align-items: center;
+}
+
+/* Old absolute toggle removed */
+
+.result-rows span:focus,
+.board-item input:focus,
+.board-item textarea:focus {
+    background-color: #fff !important;
+    box-shadow: 0 0 0 2px rgba(59, 130, 246, 0.2) !important;
+    border-color: rgba(59, 130, 246, 0.4) !important;
+    border-radius: 3px;
+    outline: none !important;
+}
+
+.result-rows span {
+    padding: 0.2em 0.3em;
+    display: block;
+    word-break: break-word;
+    /* Allow wrapping if needed */
+}
+
+.result-row-item:focus-within {
+    background-color: rgba(255, 255, 255, 0.4);
+}
+
+.result-row-item.result-header {
+    font-weight: bold;
+    border-bottom: 1px solid #aaa;
+    margin-bottom: 4px;
+    padding-bottom: 4px;
+}
+
+.result-row-item.result-grand-total {
+    border-top: 2px solid #000;
+    margin-top: 4px;
+    padding-top: 4px;
+    font-weight: bold;
+}
+
+/* Calc Rows */
+.calc-rows-container {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    margin: 8px 0;
+}
+
+.calc-row {
+    display: grid;
+    grid-template-columns: 1fr auto 24px;
+    gap: 0.6em;
+    align-items: center;
+}
+
+.subtract .calc-row {
+    grid-template-columns: 1fr auto auto 24px;
+}
+
+.fixed-minus {
+    font-weight: bold;
+    font-size: 14px;
+    user-select: none;
+    padding-right: 2px;
+}
+
+.calc-row-index {
+    font-size: 11px;
+    color: #666;
+}
+
+.calc-label {
+    border: none;
+    border-radius: 3px;
+    padding: 0.4em 0.6em;
+    font-size: 12px;
+    background: transparent;
+    outline: none;
+    transition: font-size 0.2s;
+}
+
+.value-input {
+    border: none;
+    border-radius: 3px;
+    padding: 0.4em 0.6em;
+    font-size: 12px;
+    text-align: right;
+    background: transparent;
+    outline: none;
+    transition: font-size 0.2s;
+    min-width: 40px;
+    display: inline-block;
+    cursor: text;
+    position: relative;
+}
+
+/* Placeholder effect for empty value-input: uses .is-empty class toggled by JS */
+.value-input.is-empty::before {
+    content: attr(data-placeholder);
+    color: #bbb;
+    pointer-events: none;
+    user-select: none;
+    position: absolute;
+    right: 0.6em;
+    top: 50%;
+    transform: translateY(-50%);
+}
+
+.value-input:focus.is-empty::before {
+    color: #ddd;
+}
+
+/* Chrome, Safari, Edge, Opera */
+.value-input::-webkit-outer-spin-button,
+.value-input::-webkit-inner-spin-button {
+    -webkit-appearance: none;
+    margin: 0;
+}
+
+.row-delete-btn {
+    cursor: pointer;
+    color: #ef4444;
+    font-weight: bold;
+    text-align: center;
+    user-select: none;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.2s;
+    position: relative;
+    z-index: 10;
+    padding: 2px 6px;
+    min-width: 20px;
+}
+
+.board-item.tools-mode .row-delete-btn {
+    opacity: 1;
+    pointer-events: auto;
+}
+
+/* Always allow hover on the button itself so click is never blocked */
+.row-delete-btn:hover {
+    opacity: 1;
+    pointer-events: auto;
+}
+
+/* Text Rows */
+.text-rows-container {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    margin: 4px 0;
+}
+
+.text-row {
+    display: grid;
+    grid-template-columns: 1fr 24px;
+    gap: 0.6em;
+    align-items: center;
+    padding-left: 0;
+}
+
+.text-row-input {
+    border: none;
+    border-radius: 3px;
+    padding: 0.4em 0.6em;
+    font-size: 12px;
+    background: transparent;
+    outline: none;
+    transition: all 0.2s;
+    width: 100%;
+    /* Ensure long text wraps instead of clipping or making box stretch endlessly */
+    white-space: pre-wrap;
+    word-break: break-word;
+}
+
+.text-row-input:focus {
+    background-color: #fff !important;
+    box-shadow: 0 0 0 2px rgba(59, 130, 246, 0.2) !important;
+    border-color: rgba(59, 130, 246, 0.4) !important;
+}
+
+.text-row-buttons {
+    display: flex;
+    gap: 4px;
+    width: 100%;
+}
+
+.text-row-btn {
+    border: 1px solid rgba(0, 0, 0, 0.1);
+    border-radius: 3px;
+    padding: 2px 0;
+    font-size: 11px;
+    font-weight: bold;
+    background: rgba(255, 255, 255, 0.3);
+    cursor: pointer;
+    flex: 1;
+    /* 50/50 split */
+    text-align: center;
+}
+
+.text-row-btn:hover {
+    background: #f0f0f0;
+}
+
+/* Toolbar in nodes */
+.node-toolbar {
+    display: none;
+    gap: 6px;
+    margin-top: 8px;
+    padding-top: 8px;
+    border-top: 1px solid rgba(0, 0, 0, 0.1);
+    align-items: center;
+}
+
+.board-item.tools-mode .node-toolbar {
+    display: flex;
+}
+
+.node-toolbar button {
+    padding: 4px 8px;
+    font-size: 11px;
+    border: 1px solid #ddd;
+    border-radius: 3px;
+    background: white;
+    cursor: pointer;
+    white-space: nowrap;
+}
+
+.node-toolbar button.small-btn {
+    min-width: 26px;
+    font-weight: bold;
+}
+
+.size-display {
+    font-size: 10px;
+    min-width: 32px;
+    text-align: center;
+    background: #f1f5f9;
+    border: 1px solid #cbd5e1;
+    border-radius: 3px;
+    padding: 2px 4px;
+    color: #475569;
+    font-family: monospace;
+    font-weight: bold;
+}
+
+.node-toolbar button:hover {
+    background: #f0f0f0;
+    border-color: #bbb;
+}
+
+.node-toolbar-divider {
+    width: 1px;
+    height: 16px;
+    background: rgba(0, 0, 0, 0.1);
+    margin: 0 2px;
+}
+
+/* Delete button */
+.delete-btn {
+    position: absolute;
+    top: 4px;
+    right: 4px;
+    width: 20px;
+    height: 20px;
+    border-radius: 50%;
+    background: #ef4444;
+    color: white;
+    border: none;
+    cursor: pointer;
+    font-size: 12px;
+    display: flex;
+    /* Changed from none to flex always, but hidden by opacity */
+    align-items: center;
+    justify-content: center;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.2s;
+}
+
+.board-item.tools-mode .delete-btn {
+    opacity: 1;
+    pointer-events: auto;
+}
+
+.delete-btn:hover {
+    background: #dc2626;
+}
+
+/* Color Picker Button */
+.color-picker-btn {
+    position: absolute;
+    top: 4px;
+    right: 30px;
+    width: 24px;
+    height: 24px;
+    border: 2px solid white;
+    border-radius: 4px;
+    cursor: pointer;
+    display: none;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.3);
+}
+
+.board-item.tools-mode .color-picker-btn {
+    display: block;
+}
+
+.node-toolbar .color-picker-btn {
+    position: static;
+    display: block;
+    width: 20px;
+    height: 20px;
+    margin-left: 2px;
+}
+
+.font-color-picker {
+    position: relative;
+    background-color: #fff !important;
+    border: 1px solid #ddd !important;
+    color: #000;
+}
+
+.font-color-picker::after {
+    content: '';
+    position: absolute;
+    bottom: 2px;
+    left: 4px;
+    right: 4px;
+    height: 3px;
+    background-color: #3b82f6;
+    /* Accent color bar */
+    border-radius: 1px;
+}
+
+.dark-node .font-color-picker {
+    background-color: rgba(255, 255, 255, 0.2) !important;
+    border-color: rgba(255, 255, 255, 0.4) !important;
+    color: #fff;
+}
+
+/* Color Palette Popup */
+.color-palette {
+    position: absolute;
+    top: 32px;
+    right: 30px;
+    background: white;
+    border-radius: 4px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+    padding: 12px;
+    z-index: 1000;
+    min-width: 220px;
+}
+
+.node-toolbar .color-palette {
+    top: auto;
+    bottom: 40px;
+    right: 0;
+}
+
+.palette-title {
+    font-size: 11px;
+    font-weight: 600;
+    color: #666;
+    margin-bottom: 8px;
+    letter-spacing: 0.5px;
+}
+
+.palette-subtitle {
+    font-size: 11px;
+    font-weight: 600;
+    color: #666;
+    margin: 12px 0 8px 0;
+    letter-spacing: 0.5px;
+}
+
+.color-grid {
+    display: grid;
+    grid-template-columns: repeat(8, 24px);
+    gap: 4px;
+}
+
+.color-grid.standard {
+    grid-template-columns: repeat(10, 20px);
+    gap: 3px;
+}
+
+.color-swatch {
+    width: 24px;
+    height: 24px;
+    border-radius: 2px;
+    cursor: pointer;
+    border: 1px solid rgba(0, 0, 0, 0.1);
+    transition: transform 0.1s, box-shadow 0.1s;
+}
+
+.color-grid.standard .color-swatch {
+    width: 20px;
+    height: 20px;
+}
+
+.color-swatch:hover {
+    transform: scale(1.15);
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.2);
+    z-index: 1;
+}
+
+/* Print Frame Overlay */
+.print-frame {
+    position: absolute;
+    border: 2px dashed #3b82f6;
+    background: rgba(59, 130, 246, 0.03);
+    pointer-events: none;
+    /* Default: click-through */
+    z-index: 50;
+    display: none;
+}
+
+.print-frame.visible {
+    display: block;
+    /* Stay pointer-events: none so nodes underneath remain clickable */
+}
+
+/* Ghost Mode specialized styling */
+.print-frame.ghost {
+    border: 1.5px dashed rgba(59, 130, 246, 0.3);
+    background: rgba(59, 130, 246, 0.01);
+    pointer-events: none !important;
+    z-index: 5;
+    /* Sit behind nodes but above canvas */
+}
+
+.print-frame.ghost .print-margin-line {
+    border-color: rgba(59, 130, 246, 0.15);
+}
+
+.tool-btn#toggle-ghost-print.active {
+    background: #3b82f6;
+    color: white;
+    border-color: #2563eb;
+}
+
+.print-drag-handle {
+    position: absolute;
+    top: -48px;
+    left: 0;
+    height: 48px;
+    background: #3b82f6;
+    color: white;
+    padding: 0 16px;
+    border-radius: 8px 8px 0 0;
+    font-size: 16px;
+    font-weight: 600;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    cursor: grab;
+    pointer-events: auto;
+    /* Enable clicks */
+    white-space: nowrap;
+    z-index: 51;
+    box-shadow: 0 -3px 12px rgba(59, 130, 246, 0.4);
+    transition: background 0.2s, transform 0.1s;
+}
+
+.print-drag-handle .grab-icon {
+    width: 32px;
+    height: 32px;
+}
+
+.print-drag-handle:hover {
+    background: #2563eb;
+}
+
+.print-drag-handle:active {
+    cursor: grabbing;
+    background: #1d4ed8;
+    transform: translateY(1px);
+}
+
+.print-label {
+    position: absolute;
+    bottom: -30px;
+    right: 0;
+    background: #3b82f6;
+    color: white;
+    padding: 4px 12px;
+    border-radius: 4px;
+    font-size: 11px;
+    font-weight: 500;
+    white-space: nowrap;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+}
+
+.print-corner {
+    position: absolute;
+    width: 20px;
+    height: 20px;
+    border: 3px solid #3b82f6;
+}
+
+.print-corner.tl {
+    top: -2px;
+    left: -2px;
+    border-right: none;
+    border-bottom: none;
+}
+
+.print-corner.tr {
+    top: -2px;
+    right: -2px;
+    border-left: none;
+    border-bottom: none;
+}
+
+.print-corner.bl {
+    bottom: -2px;
+    left: -2px;
+    border-right: none;
+    border-top: none;
+}
+
+.print-corner.br {
+    bottom: -2px;
+    right: -2px;
+    border-left: none;
+    border-top: none;
+}
+
+/* Margin Settings UI */
+.margin-settings-label {
+    font-size: 11px;
+    color: #666;
+    font-weight: 500;
+}
+
+.margin-label-row {
+    grid-column: span 3;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: 8px;
+}
+
+.borderless-btn {
+    background: #e2e8f0;
+    border: none;
+    padding: 2px 6px;
+    border-radius: 3px;
+    font-size: 9px;
+    cursor: pointer;
+    color: #475569;
+    font-weight: 600;
+    transition: all 0.2s;
+}
+
+.borderless-btn:hover {
+    background: #3b82f6;
+    color: white;
+}
+
+.margin-grid {
+    grid-column: span 3;
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 4px;
+    margin-top: 4px;
+}
+
+.margin-input-wrapper {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 2px;
+}
+
+.margin-input-wrapper span {
+    font-size: 9px;
+    color: #999;
+}
+
+.margin-input {
+    width: 35px;
+    border: 1px solid #ddd;
+    border-radius: 2px;
+    padding: 2px;
+    font-size: 10px;
+    text-align: center;
+}
+
+.margin-input:focus {
+    border-color: #3b82f6;
+    outline: none;
+}
+
+.page-item {
+    display: grid;
+    grid-template-columns: auto 1fr auto;
+    align-items: center;
+    gap: 8px;
+    padding: 8px;
+    background: #f8fafc;
+    border: 1px solid #e2e8f0;
+    border-radius: 4px;
+
+}
+
+#connections-layer {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    overflow: visible;
+    pointer-events: none;
+    z-index: 10;
+}
+
+/* Print Styles */
+@media print {
+
+    .toolbar,
+    .print-settings,
+    .delete-btn,
+    .row-delete-btn,
+    .node-toolbar,
+    .color-picker-btn,
+    .print-frame,
+    .print-drag-handle,
+    .palette-title,
+    .palette-subtitle,
+    .color-palette {
+        display: none !important;
+    }
+
+    body {
+        background: white !important;
+        overflow: visible !important;
+    }
+
+    #canvas {
+        overflow: visible !important;
+        width: auto !important;
+        height: auto !important;
+    }
+
+    #grid-background {
+        display: none;
+    }
+
+    .board-item {
+        box-shadow: none !important;
+        border: 1px solid #ccc !important;
+    }
+}
